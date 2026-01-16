@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CURAGENX - Hospital Management System</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-analytics.js"></script>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="login-header">
+            <div class="header-buttons">
+                <button class="icon-btn" title="Profile">
+                    <i class="fas fa-user-circle"></i>
+                </button>
+                <button class="icon-btn logout-btn" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+            <h1 class="main-title">CURAGENX</h1>
+            <p class="subtitle">Infant Care Management System</p>
+        </div>
+
+        <div class="login-container">
+            <div class="login-card">
+                <h2 class="login-title">LOGIN CREDENTIALS</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="username" placeholder="Enter your username" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="password" placeholder="Enter your password" required>
+                        </div>
+                    </div>
+
+                    <div id="errorMessage" class="error-message"></div>
+
+                    <div class="form-actions">
+                        <button type="button" class="forgot-btn">Forgot Password?</button>
+                        <button type="submit" class="login-btn">LOGIN</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboardPage" class="page">
+        <div class="dashboard-wrapper">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-logo">
+                    <h3>CURAGENX</h3>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <button class="sidebar-btn active" data-section="profile">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </button>
+                    <div class="divider"></div>
+                    <button class="sidebar-btn" data-section="hospital">
+                        <i class="fas fa-hospital"></i>
+                        <span>Hospital Details</span>
+                    </button>
+                    <div class="divider"></div>
+                    <button class="sidebar-btn" data-section="feedback">
+                        <i class="fas fa-comments"></i>
+                        <span>Feedback</span>
+                    </button>
+                    <div class="divider"></div>
+                    <button class="sidebar-btn" data-section="achievements">
+                        <i class="fas fa-trophy"></i>
+                        <span>Achievements</span>
+                    </button>
+                    <div class="divider"></div>
+                    <button class="sidebar-btn" id="logoutBtn" data-section="logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </button>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Profile Section -->
+                <section id="profileSection" class="content-section active">
+                    <div class="section-header">
+                        <h2>Doctor Profile</h2>
+                    </div>
+                    <div class="profile-card">
+                        <div class="profile-image">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="profile-info">
+                            <div class="info-row">
+                                <label>Name:</label>
+                                <p id="doctorName">Dr. Rajesh Kumar</p>
+                            </div>
+                            <div class="info-row">
+                                <label>Age:</label>
+                                <p id="doctorAge">45</p>
+                            </div>
+                            <div class="info-row">
+                                <label>Experience:</label>
+                                <p id="doctorExperience">18 years</p>
+                            </div>
+                            <div class="info-row">
+                                <label>Total Cases Attended:</label>
+                                <p id="doctorCases">1,250</p>
+                            </div>
+                            <div class="info-row">
+                                <label>Specialization:</label>
+                                <p id="doctorSpec">Neonatal Care</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="patientCredentialsBtn" class="patient-credentials-btn">
+                        <i class="fas fa-baby"></i>
+                        PATIENT CREDENTIALS
+                    </button>
+                </section>
+
+                <!-- Hospital Details Section -->
+                <section id="hospitalSection" class="content-section">
+                    <div class="section-header">
+                        <h2>Hospital Details</h2>
+                    </div>
+                    <div class="hospital-card">
+                        <div class="hospital-icon">
+                            <i class="fas fa-hospital"></i>
+                        </div>
+                        <div class="hospital-info">
+                            <div class="info-row">
+                                <label>Hospital Name:</label>
+                                <p>City Medical Care Hospital</p>
+                            </div>
+                            <div class="info-row">
+                                <label>Address:</label>
+                                <p>123 Health Street, Medical City</p>
+                            </div>
+                            <div class="info-row">
+                                <label>Contact:</label>
+                                <p>+1-800-HOSPITAL</p>
+                            </div>
+                            <div class="info-row">
+                                <label>Email:</label>
+                                <p>info@cityhospital.com</p>
+                            </div>
+                            <div class="info-row">
+                                <label>Neonatal Ward Beds:</label>
+                                <p>50</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Feedback Section -->
+                <section id="feedbackSection" class="content-section">
+                    <div class="section-header">
+                        <h2>Feedback & Suggestions</h2>
+                    </div>
+                    <div class="feedback-form">
+                        <div class="form-group">
+                            <label for="feedbackType">Feedback Type</label>
+                            <select id="feedbackType">
+                                <option>Select type...</option>
+                                <option>Bug Report</option>
+                                <option>Suggestion</option>
+                                <option>Complaint</option>
+                                <option>Compliment</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="feedbackText">Your Feedback</label>
+                            <textarea id="feedbackText" placeholder="Please share your feedback..." rows="5"></textarea>
+                        </div>
+                        <button class="submit-btn">Submit Feedback</button>
+                    </div>
+                </section>
+
+                <!-- Achievements Section -->
+                <section id="achievementsSection" class="content-section">
+                    <div class="section-header">
+                        <h2>Achievements & Awards</h2>
+                    </div>
+                    <div class="achievements-list">
+                        <div class="achievement-item">
+                            <i class="fas fa-medal"></i>
+                            <h4>Best Neonatal Care Provider 2023</h4>
+                            <p>Awarded for exceptional patient care</p>
+                        </div>
+                        <div class="achievement-item">
+                            <i class="fas fa-star"></i>
+                            <h4>Excellence in Medical Practice</h4>
+                            <p>Recognized for outstanding medical achievements</p>
+                        </div>
+                        <div class="achievement-item">
+                            <i class="fas fa-certificate"></i>
+                            <h4>Patient Satisfaction Award</h4>
+                            <p>Highest patient satisfaction rating</p>
+                        </div>
+                        <div class="achievement-item">
+                            <i class="fas fa-award"></i>
+                            <h4>Research Excellence</h4>
+                            <p>Published research in neonatal care</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Patient Credentials Section -->
+                <section id="patientCredentialsSection" class="content-section">
+                    <div class="section-header">
+                        <h2>Patient Credentials & Monitoring</h2>
+                    </div>
+                    <div class="patients-container">
+                        <table class="patients-credentials-table">
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Infant Name</th>
+                                    <th>Days Since Born</th>
+                                    <th>Medical Conditions</th>
+                                    <th>Incubator Parameters</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="patientCredentialsTableBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Patient Details Section -->
+                <section id="patientSection" class="content-section">
+                    <div class="section-header">
+                        <h2>Patient Details</h2>
+                    </div>
+                    <div class="patients-container">
+                        <table class="patients-table">
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Patient Name</th>
+                                    <th>Age (Days)</th>
+                                    <th>Issues</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="patientsTableBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/firebase-operations.js"></script>
+    <script src="js/sensor-integration.js"></script>
+    <script src="js/script.js"></script>
+
+    <!-- Password Modal -->
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Patient Credentials Access</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Enter password to access patient credentials:</p>
+                <div class="input-wrapper modal-input">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="credentialsPassword" placeholder="Enter password">
+                </div>
+                <div id="credentialsError" class="error-message"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel-btn">Cancel</button>
+                <button class="modal-btn submit-btn">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patient Monitoring Modal -->
+    <div id="patientMonitoringModal" class="modal">
+        <div class="modal-content monitoring-modal">
+            <div class="modal-header">
+                <h3 id="monitoringPatientName">Patient Monitoring - Infant Name</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body monitoring-body">
+                <div class="monitoring-grid">
+                    <!-- ESP32 Video Stream -->
+                    <div class="video-section">
+                        <h4>Live Video Feed</h4>
+                        <div class="video-container">
+                            <div class="video-placeholder">
+                                <i class="fas fa-video"></i>
+                                <p>ESP32 Webcam Feed</p>
+                                <small>Stream from: ESP32 Camera Module</small>
+                            </div>
+                            <!-- In production, replace with: <img src="http://[ESP32_IP]/stream" /> -->
+                        </div>
+                    </div>
+
+                    <!-- Sensor Readings -->
+                    <div class="sensors-section">
+                        <h4>Real-Time Sensor Readings</h4>
+                        <div class="sensors-grid">
+                            <div class="sensor-card">
+                                <div class="sensor-icon humidity">
+                                    <i class="fas fa-droplets"></i>
+                                </div>
+                                <div class="sensor-info">
+                                    <label>Humidity</label>
+                                    <p class="sensor-value" id="humidityValue">65%</p>
+                                    <small>From STM32</small>
+                                </div>
+                            </div>
+
+                            <div class="sensor-card">
+                                <div class="sensor-icon temperature">
+                                    <i class="fas fa-thermometer-half"></i>
+                                </div>
+                                <div class="sensor-info">
+                                    <label>Temperature</label>
+                                    <p class="sensor-value" id="temperatureValue">36.8°C</p>
+                                    <small>From STM32</small>
+                                </div>
+                            </div>
+
+                            <div class="sensor-card">
+                                <div class="sensor-icon oxygen">
+                                    <i class="fas fa-wind"></i>
+                                </div>
+                                <div class="sensor-info">
+                                    <label>Oxygen Level</label>
+                                    <p class="sensor-value" id="oxygenValue">98%</p>
+                                    <small>From STM32</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sensor-details">
+                            <h5>Incubator Status</h5>
+                            <div class="status-info">
+                                <div class="status-row">
+                                    <span>Status:</span>
+                                    <span id="incubatorStatus" class="status-badge active">Active</span>
+                                </div>
+                                <div class="status-row">
+                                    <span>Last Update:</span>
+                                    <span id="lastUpdate">Just now</span>
+                                </div>
+                                <div class="status-row">
+                                    <span>Signal Strength:</span>
+                                    <span id="signalStrength">
+                                        <i class="fas fa-signal"></i> Strong
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel-btn">Close</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
