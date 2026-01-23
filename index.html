@@ -7,56 +7,105 @@
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Firebase SDK -->
-    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-analytics.js"></script>
 </head>
 <body>
     <!-- Login Page -->
     <div id="loginPage" class="page active">
         <div class="login-header">
             <div class="header-buttons">
-                <button class="icon-btn" title="Profile">
-                    <i class="fas fa-user-circle"></i>
-                </button>
-                <button class="icon-btn logout-btn" title="Logout">
+                <div class="user-info">
+                    <span id="userEmail" class="user-email">Not logged in</span>
+                </div>
+                <button class="icon-btn logout-btn" title="Logout" style="display: none;">
                     <i class="fas fa-sign-out-alt"></i>
                 </button>
             </div>
-            <h1 class="main-title">CURAGENX</h1>
+            <div class="title-with-logo">
+                <img src="logo.jpeg" alt="CURAGENX Logo" class="curagenx-logo">
+                <h1 class="main-title">CURAGENX</h1>
+            </div>
             <p class="subtitle">Infant Care Management System</p>
         </div>
 
         <div class="login-container">
             <div class="login-card">
-                <h2 class="login-title">LOGIN CREDENTIALS</h2>
-                <form id="loginForm">
-                    <div class="form-group">
-                        <label for="username">Username</label>
-                        <div class="input-wrapper">
-                            <i class="fas fa-user"></i>
-                            <input type="text" id="username" placeholder="Enter your username" required>
+                <div class="login-tabs">
+                    <button class="tab-btn active" data-tab="login-tab">Login</button>
+                    <button class="tab-btn" data-tab="signup-tab">Sign Up</button>
+                </div>
+
+                <!-- Login Tab -->
+                <div id="login-tab" class="tab-content active">
+                    <h2 class="login-title">LOGIN TO YOUR ACCOUNT</h2>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="username" placeholder="Enter your username" required>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="form-group">
-                        <label for="password">Password</label>
-                        <div class="input-wrapper">
-                            <i class="fas fa-lock"></i>
-                            <input type="password" id="password" placeholder="Enter your password" required>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="password" placeholder="Enter your password" required>
+                            </div>
                         </div>
-                    </div>
 
-                    <div id="errorMessage" class="error-message"></div>
+                        <div id="errorMessage" class="error-message"></div>
 
-                    <div class="form-actions">
-                        <button type="button" class="forgot-btn">Forgot Password?</button>
-                        <button type="submit" class="login-btn">LOGIN</button>
-                    </div>
-                </form>
+                        <!-- Row 1: Sign In and Login Buttons -->
+                        <div class="form-actions-row-1">
+                            <button type="button" id="googleSignInBtn" class="google-signin-btn" title="Sign in with Gmail">
+                                <i class="fab fa-google"></i> Sign In
+                            </button>
+                            <button type="submit" class="login-btn">LOGIN</button>
+                        </div>
+
+                        <!-- Row 2: Forgot Password -->
+                        <div class="form-actions-row-2">
+                            <button type="button" class="forgot-btn">Forgot Password?</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Sign Up Tab -->
+                <div id="signup-tab" class="tab-content">
+                    <h2 class="login-title">CREATE NEW ACCOUNT</h2>
+                    <form id="signupForm">
+                        <div class="form-group">
+                            <label for="signup-email">Email Address</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="signup-email" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signup-password">Password</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="signup-password" placeholder="Create a password" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signup-confirm-password">Confirm Password</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="signup-confirm-password" placeholder="Confirm password" required>
+                            </div>
+                        </div>
+
+                        <div id="signupErrorMessage" class="error-message"></div>
+
+                        <div class="form-actions-row-1">
+                            <button type="submit" class="signup-btn">CREATE ACCOUNT</button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
@@ -67,6 +116,7 @@
             <!-- Sidebar -->
             <aside class="sidebar">
                 <div class="sidebar-logo">
+                    <img src="logo.jpeg" alt="CURAGENX Logo" class="sidebar-curagenx-logo">
                     <h3>CURAGENX</h3>
                 </div>
 
@@ -103,38 +153,41 @@
                 <!-- Profile Section -->
                 <section id="profileSection" class="content-section active">
                     <div class="section-header">
-                        <h2>Doctor Profile</h2>
+                        <h2>Doctor Credentials</h2>
                     </div>
-                    <div class="profile-card">
-                        <div class="profile-image">
-                            <i class="fas fa-user-md"></i>
-                        </div>
-                        <div class="profile-info">
-                            <div class="info-row">
-                                <label>Name:</label>
-                                <p id="doctorName">Dr. Rajesh Kumar</p>
+                    <div class="doctor-credentials-container">
+                        <div class="credentials-card">
+                            <div class="credentials-header">
+                                <i class="fas fa-user-md credentials-icon"></i>
+                                <h3>Professional Information</h3>
                             </div>
-                            <div class="info-row">
-                                <label>Age:</label>
-                                <p id="doctorAge">45</p>
-                            </div>
-                            <div class="info-row">
-                                <label>Experience:</label>
-                                <p id="doctorExperience">18 years</p>
-                            </div>
-                            <div class="info-row">
-                                <label>Total Cases Attended:</label>
-                                <p id="doctorCases">1,250</p>
-                            </div>
-                            <div class="info-row">
-                                <label>Specialization:</label>
-                                <p id="doctorSpec">Neonatal Care</p>
+                            <div class="credentials-body">
+                                <div class="credential-row">
+                                    <span class="credential-label">Name:</span>
+                                    <span class="credential-value" id="doctorName">Dr. Rajesh Kumar</span>
+                                </div>
+                                <div class="credential-row">
+                                    <span class="credential-label">Specialist:</span>
+                                    <span class="credential-value" id="doctorSpec">Neonatal Care</span>
+                                </div>
+                                <div class="credential-row">
+                                    <span class="credential-label">Experience:</span>
+                                    <span class="credential-value" id="doctorExperience">18 years</span>
+                                </div>
+                                <div class="credential-row">
+                                    <span class="credential-label">Cases Attended:</span>
+                                    <span class="credential-value" id="doctorCases">1,250</span>
+                                </div>
+                                <div class="credential-row">
+                                    <span class="credential-label">Age:</span>
+                                    <span class="credential-value" id="doctorAge">45</span>
+                                </div>
                             </div>
                         </div>
                     </div>
                     <button id="patientCredentialsBtn" class="patient-credentials-btn">
                         <i class="fas fa-baby"></i>
-                        PATIENT CREDENTIALS
+                        VIEW PATIENT CREDENTIALS
                     </button>
                 </section>
 
@@ -275,11 +328,6 @@
         </div>
     </div>
 
-    <script src="js/firebase-config.js"></script>
-    <script src="js/firebase-operations.js"></script>
-    <script src="js/sensor-integration.js"></script>
-    <script src="js/script.js"></script>
-
     <!-- Password Modal -->
     <div id="passwordModal" class="modal">
         <div class="modal-content">
@@ -326,58 +374,38 @@
 
                     <!-- Sensor Readings -->
                     <div class="sensors-section">
-                        <h4>Real-Time Sensor Readings</h4>
-                        <div class="sensors-grid">
-                            <div class="sensor-card">
-                                <div class="sensor-icon humidity">
-                                    <i class="fas fa-droplets"></i>
-                                </div>
-                                <div class="sensor-info">
-                                    <label>Humidity</label>
-                                    <p class="sensor-value" id="humidityValue">65%</p>
-                                    <small>From STM32</small>
-                                </div>
-                            </div>
-
-                            <div class="sensor-card">
-                                <div class="sensor-icon temperature">
+                        <h3>Real-Time Vital Parameters</h3>
+                        <div class="sensors-grid-large">
+                            <div class="sensor-card-large">
+                                <div class="sensor-icon-large temperature">
                                     <i class="fas fa-thermometer-half"></i>
                                 </div>
-                                <div class="sensor-info">
-                                    <label>Temperature</label>
-                                    <p class="sensor-value" id="temperatureValue">36.8°C</p>
-                                    <small>From STM32</small>
+                                <div class="sensor-info-large">
+                                    <span class="parameter-label">Temperature</span>
+                                    <p class="parameter-value-large" id="temperatureValue">36.8</p>
+                                    <span class="parameter-unit">°C</span>
                                 </div>
                             </div>
 
-                            <div class="sensor-card">
-                                <div class="sensor-icon oxygen">
+                            <div class="sensor-card-large">
+                                <div class="sensor-icon-large humidity">
+                                    <i class="fas fa-droplets"></i>
+                                </div>
+                                <div class="sensor-info-large">
+                                    <span class="parameter-label">Humidity</span>
+                                    <p class="parameter-value-large" id="humidityValue">65</p>
+                                    <span class="parameter-unit">%</span>
+                                </div>
+                            </div>
+
+                            <div class="sensor-card-large">
+                                <div class="sensor-icon-large oxygen">
                                     <i class="fas fa-wind"></i>
                                 </div>
-                                <div class="sensor-info">
-                                    <label>Oxygen Level</label>
-                                    <p class="sensor-value" id="oxygenValue">98%</p>
-                                    <small>From STM32</small>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="sensor-details">
-                            <h5>Incubator Status</h5>
-                            <div class="status-info">
-                                <div class="status-row">
-                                    <span>Status:</span>
-                                    <span id="incubatorStatus" class="status-badge active">Active</span>
-                                </div>
-                                <div class="status-row">
-                                    <span>Last Update:</span>
-                                    <span id="lastUpdate">Just now</span>
-                                </div>
-                                <div class="status-row">
-                                    <span>Signal Strength:</span>
-                                    <span id="signalStrength">
-                                        <i class="fas fa-signal"></i> Strong
-                                    </span>
+                                <div class="sensor-info-large">
+                                    <span class="parameter-label">SPO2</span>
+                                    <p class="parameter-value-large" id="oxygenValue">98</p>
+                                    <span class="parameter-unit">%</span>
                                 </div>
                             </div>
                         </div>
@@ -389,5 +417,7 @@
             </div>
         </div>
     </div>
+    
+    <script type="module" src="js/script.js"></script>
 </body>
 </html>

@@ -1,4 +1,9 @@
-// Firebase Configuration
+// Firebase Configuration and Initialization
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+import { getDatabase, ref, get, set } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-analytics.js";
+
 const firebaseConfig = {
     apiKey: "AIzaSyBdHRc1vEwzRV9nnQJDLRqkWiBdRgO3flo",
     authDomain: "neonantal.firebaseapp.com",
@@ -11,17 +16,93 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase
-firebase.initializeApp(firebaseConfig);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const database = getDatabase(app);
+const analytics = getAnalytics(app);
 
-// Get Firebase services
-const auth = firebase.auth();
-const database = firebase.database();
-const analytics = firebase.analytics();
+// Authentication Functions
+export async function loginWithFirebase(email, password) {
+    try {
+        const userCredential = await signInWithEmailAndPassword(auth, email, password);
+        console.log("Login successful:", userCredential.user);
+        return { success: true, user: userCredential.user };
+    } catch (error) {
+        console.error("Login error:", error.message);
+        return { success: false, error: error.message };
+    }
+}
 
-// Firebase References
-const patientRef = database.ref('patients');
-const sensorDataRef = database.ref('sensorData');
-const doctorRef = database.ref('doctors');
-const hospitalRef = database.ref('hospital');
+export async function logoutFromFirebase() {
+    try {
+        await signOut(auth);
+        console.log("Logout successful");
+        return { success: true };
+    } catch (error) {
+        console.error("Logout error:", error.message);
+        return { success: false, error: error.message };
+    }
+}
 
-console.log('Firebase initialized successfully!');
+// Database Functions - Patients
+export async function getPatientsData() {
+    try {
+        const dbRef = ref(database, "patients");
+        const snapshot = await get(dbRef);
+        if (snapshot.exists()) {
+            return snapshot.val();
+        }
+        console.log("No patients data found");
+        return [];
+    } catch (error) {
+        console.error("Error fetching patients:", error);
+        return [];
+    }
+}
+
+export async function getPatientCredentialsData() {
+    try {
+        const dbRef = ref(database, "patientCredentials");
+        const snapshot = await get(dbRef);
+        if (snapshot.exists()) {
+            return snapshot.val();
+        }
+        console.log("No patient credentials found");
+        return [];
+    } catch (error) {
+        console.error("Error fetching patient credentials:", error);
+        return [];
+    }
+}
+
+export async function getSensorReadings() {
+    try {
+        const dbRef = ref(database, "sensorReadings");
+        const snapshot = await get(dbRef);
+        if (snapshot.exists()) {
+            return snapshot.val();
+        }
+        return { humidity: 65, temperature: 36.8, oxygen: 98 };
+    } catch (error) {
+        console.error("Error fetching sensor readings:", error);
+        return { humidity: 65, temperature: 36.8, oxygen: 98 };
+    }
+}
+
+// Save feedback to Firebase
+export async function saveFeedback(feedbackData) {
+    try {
+        const feedbackRef = ref(database, "feedback/" + new Date().getTime());
+        await set(feedbackRef, {
+            ...feedbackData,
+            timestamp: new Date().toISOString()
+        });
+        return { success: true };
+    } catch (error) {
+        console.error("Error saving feedback:", error);
+        return { success: false, error: error.message };
+    }
+}
+
+// Export Firebase instances for direct use if needed
+export { auth, database, app };

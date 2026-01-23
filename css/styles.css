@@ -5,7 +5,7 @@
 }
 
 body {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     min-height: 100vh;
     display: flex;
@@ -70,6 +70,23 @@ body {
     transform: scale(1.1);
 }
 
+.title-with-logo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.curagenx-logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    border: 3px solid rgba(255, 255, 255, 0.8);
+}
+
 .main-title {
     font-size: 3.5rem;
     font-weight: 700;
@@ -121,6 +138,55 @@ body {
     text-align: center;
     border-bottom: 3px solid #667eea;
     padding-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.login-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 15px 20px;
+    background: transparent;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #999;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+}
+
+.tab-btn.active {
+    color: #667eea;
+    border-bottom-color: #667eea;
+}
+
+.tab-btn:hover {
+    color: #667eea;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
 
 .form-group {
@@ -133,6 +199,7 @@ body {
     font-weight: 600;
     color: #333;
     font-size: 0.95rem;
+    letter-spacing: 0.3px;
 }
 
 .input-wrapper {
@@ -148,7 +215,8 @@ body {
     font-size: 1.1rem;
 }
 
-.input-wrapper input {
+.input-wrapper input,
+.input-wrapper select {
     width: 100%;
     padding: 12px 15px 12px 45px;
     border: 2px solid #e0e0e0;
@@ -179,23 +247,37 @@ body {
     margin-top: 30px;
 }
 
+.form-actions-row-1 {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.form-actions-row-2 {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
 .forgot-btn {
     flex: 1;
     padding: 12px 20px;
     background: transparent;
     border: 2px solid #667eea;
     color: #667eea;
-    border-radius: 10px;
+    border-radius: 8px;
     font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Segoe UI', sans-serif;
+    letter-spacing: 0.3px;
 }
 
 .forgot-btn:hover {
     background: #667eea;
     color: white;
+    transform: translateY(-2px);
 }
 
 .login-btn {
@@ -204,13 +286,116 @@ body {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
     border: none;
-    border-radius: 10px;
+    border-radius: 8px;
     font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Segoe UI', sans-serif;
+    letter-spacing: 0.3px;
 }
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+.signup-btn {
+    flex: 1;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Segoe UI', sans-serif;
+    letter-spacing: 0.3px;
+}
+
+.signup-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+.signup-btn:active {
+    transform: translateY(0);
+}
+
+.signin-icon-btn {
+    padding: 12px 16px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 45px;
+    height: 45px;
+}
+
+.signin-icon-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.signin-icon-btn:active {
+    transform: scale(0.95);
+}
+
+.google-signin-btn {
+    flex: 1;
+    padding: 12px 20px;
+    background: white;
+    color: #333;
+    border: 2px solid #DA4437;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    letter-spacing: 0.3px;
+}
+
+.google-signin-btn:hover {
+    background: #DA4437;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(218, 68, 55, 0.3);
+}
+
+.google-signin-btn:active {
+    transform: translateY(0);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-email {
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+
 
 .login-btn:hover {
     transform: translateY(-2px);
@@ -246,12 +431,26 @@ body {
     margin-bottom: 40px;
     padding: 20px 0;
     border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.sidebar-curagenx-logo {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    border: 3px solid rgba(102, 126, 234, 0.8);
 }
 
 .sidebar-logo h3 {
     color: #667eea;
     font-size: 1.5rem;
     font-weight: 700;
+    margin: 0;
 }
 
 .sidebar-nav {
@@ -407,6 +606,67 @@ body {
     font-weight: 500;
 }
 
+/* ===== DOCTOR CREDENTIALS STYLING ===== */
+.doctor-credentials-container {
+    margin-bottom: 30px;
+}
+
+.credentials-card {
+    background: white;
+    border: 3px solid #667eea;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.15);
+}
+
+.credentials-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #667eea;
+}
+
+.credentials-icon {
+    font-size: 2.5rem;
+    color: #667eea;
+}
+
+.credentials-header h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.credentials-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.credential-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    align-items: center;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+}
+
+.credential-label {
+    font-weight: 700;
+    color: #667eea;
+    font-size: 1rem;
+}
+
+.credential-value {
+    color: #2c3e50;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
 /* ===== PATIENT CREDENTIALS BUTTON ===== */
 .patient-credentials-btn {
     margin-top: 30px;
@@ -420,7 +680,7 @@ body {
     font-weight: 700;
     cursor: pointer;
     transition: all 0.3s ease;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Segoe UI', sans-serif;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -435,6 +695,11 @@ body {
     transform: translateY(-3px);
     box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
 }
+
+/* ===== HOSPITAL SECTION ===== */
+.hospital-card {
+    background: white;
+    border-radius: 15px;
     padding: 40px;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
     display: flex;
@@ -852,6 +1117,91 @@ body {
     margin-bottom: 15px;
 }
 
+.sensors-section h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 25px;
+}
+
+/* ===== LARGE SENSOR DISPLAY ===== */
+.sensors-grid-large {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.sensor-card-large {
+    background: white;
+    border: 3px solid #667eea;
+    border-radius: 15px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.15);
+    transition: all 0.3s ease;
+}
+
+.sensor-card-large:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.25);
+}
+
+.sensor-icon-large {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+}
+
+.sensor-icon-large.temperature {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+}
+
+.sensor-icon-large.humidity {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+}
+
+.sensor-icon-large.oxygen {
+    background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+}
+
+.sensor-info-large {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.parameter-label {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #667eea;
+    letter-spacing: 0.5px;
+}
+
+.parameter-value-large {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #2c3e50;
+    margin: 10px 0;
+    letter-spacing: 1px;
+}
+
+.parameter-unit {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #667eea;
+}
+
 .sensors-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -1061,20 +1411,36 @@ body {
     }
 
     .achievements-list {
-        grid-template-columns: 1fr;
-    }
+.curagenx-logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    border: 3px solid rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+}
 
-    .monitoring-grid {
-        grid-template-columns: 1fr;
-    }
+.curagenx-logo:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    border: 3px solid rgba(255, 255, 255, 1);
+}
 
-    .modal-content {
-        max-width: 95%;
-    }
+.sidebar-curagenx-logo {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    border: 3px solid rgba(102, 126, 234, 0.8);
+    transition: all 0.3s ease;
+}
 
-    .modal-content.monitoring-modal {
-        max-width: 95%;
-    }
+.sidebar-curagenx-logo:hover {
+    transform: scale(1.1) rotate(-5deg);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+    border: 3px solid rgba(102, 126, 234, 1);
 }
 
 @media (max-width: 480px) {
