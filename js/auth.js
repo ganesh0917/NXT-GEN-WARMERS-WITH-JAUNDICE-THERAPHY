@@ -80,12 +80,29 @@ export async function handleLogin(e) {
     } catch (firebaseError) {
         // Firebase authentication failed, fall back to local password check
         console.warn('Firebase authentication error:', firebaseError.message);
-        console.log('Attempting local authentication with password:', password.toUpperCase());
+        console.log('Attempting local authentication...');
         
-        // Local fallback authentication (case-insensitive)
-        if (password.toUpperCase() === 'SASI') {
-            // Login successful with fallback
+        // Check localStorage for registered users
+        const users = JSON.parse(localStorage.getItem('localUsers') || '[]');
+        const user = users.find(u => u.email === email);
+        
+        if (user && user.password === password) {
+            // Login successful with localStorage
             console.log('Local authentication successful!');
+            loginPage.classList.remove('active');
+            dashboardPage.classList.add('active');
+            
+            // Store user session
+            sessionStorage.setItem('loggedInUser', username);
+            
+            // Reset form
+            loginForm.reset();
+            errorMessage.textContent = '';
+            
+            console.log('Logged in from local storage:', email);
+        } else if (password.toUpperCase() === 'SASI') {
+            // Fallback to hardcoded password
+            console.log('Default password authentication successful!');
             loginPage.classList.remove('active');
             dashboardPage.classList.add('active');
             
@@ -102,8 +119,8 @@ export async function handleLogin(e) {
             console.log('Local authentication successful');
         } else {
             // Invalid password
-            console.log('Invalid password entered');
-            errorMessage.textContent = 'Invalid Password. Please try again. (Hint: Password is case-insensitive)';
+            console.log('Invalid credentials');
+            errorMessage.textContent = 'Invalid email or password. Please try again or sign up.';
             passwordInput.value = '';
             passwordInput.focus();
         }
@@ -139,7 +156,7 @@ export async function handleSignUp(e) {
     }
 
     try {
-        // Create user with Firebase
+        // Try Firebase first
         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
         
         // Store user data in Firebase
@@ -162,8 +179,43 @@ export async function handleSignUp(e) {
 
         console.log('User registered successfully:', email);
     } catch (error) {
-        signupErrorMessage.textContent = error.message || 'Sign up failed. Please try again.';
-        console.error('Sign-up error:', error);
+        console.warn('Firebase signup failed, using local storage fallback:', error.message);
+        
+        // LOCAL FALLBACK - Store user in localStorage
+        try {
+            const users = JSON.parse(localStorage.getItem('localUsers') || '[]');
+            
+            // Check if user already exists
+            if (users.find(u => u.email === email)) {
+                signupErrorMessage.textContent = 'Email already registered. Please login.';
+                return;
+            }
+            
+            // Add new user
+            users.push({
+                email: email,
+                password: password, // In production, this should be hashed!
+                createdAt: new Date().toISOString()
+            });
+            
+            localStorage.setItem('localUsers', JSON.stringify(users));
+            
+            signupErrorMessage.style.color = '#2ecc71';
+            signupErrorMessage.textContent = 'Account created successfully (Local Mode)! Please login.';
+            
+            // Reset form
+            document.getElementById('signupForm').reset();
+            
+            // Switch to login tab after 2 seconds
+            setTimeout(() => {
+                switchTab('login-tab');
+            }, 2000);
+            
+            console.log('User registered locally:', email);
+        } catch (localError) {
+            signupErrorMessage.textContent = 'Sign up failed. Please try again.';
+            console.error('Local signup error:', localError);
+        }
     }
 }
 
