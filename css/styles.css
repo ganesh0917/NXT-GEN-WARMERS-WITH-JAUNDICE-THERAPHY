@@ -41,6 +41,8 @@ body {
     justify-content: space-between;
     align-items: flex-start;
     flex-direction: column;
+    z-index: 5;
+    pointer-events: none;
 }
 
 .header-buttons {
@@ -107,6 +109,8 @@ body {
     align-items: center;
     width: 100%;
     flex: 1;
+    z-index: 10;
+    position: relative;
 }
 
 .login-card {
