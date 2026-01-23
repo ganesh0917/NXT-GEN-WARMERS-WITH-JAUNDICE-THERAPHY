@@ -133,8 +133,23 @@ function setupEventListeners() {
     
     // Sign-up form
     const signupForm = document.getElementById('signupForm');
+    console.log('Signup form element:', signupForm);
     if (signupForm) {
+        console.log('Adding submit handler to signup form');
         signupForm.addEventListener('submit', auth.handleSignUp);
+    } else {
+        console.error('SIGNUP FORM NOT FOUND!');
+    }
+    
+    // Also add click handler directly to signup button as backup
+    const signupBtn = document.querySelector('.signup-btn');
+    console.log('Signup button element:', signupBtn);
+    if (signupBtn) {
+        console.log('Adding click handler to signup button');
+        signupBtn.addEventListener('click', (e) => {
+            console.log('Signup button clicked!');
+            // Let form submit naturally
+        });
     }
     
     // Google Sign-In Button

@@ -129,6 +129,7 @@ export async function handleLogin(e) {
 
 // Handle Sign Up
 export async function handleSignUp(e) {
+    console.log('🚀 SIGNUP FUNCTION CALLED!');
     e.preventDefault();
 
     const email = document.getElementById('signup-email').value.trim();
