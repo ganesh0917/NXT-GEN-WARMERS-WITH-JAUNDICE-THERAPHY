@@ -1063,6 +1063,133 @@ body {
     gap: 30px;
 }
 
+/* ===== BABY FACIAL EXPRESSION SECTION ===== */
+.expression-section {
+    grid-column: 1 / -1;
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    padding: 25px 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+}
+
+.expression-section h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+.expression-display {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.expression-icon-wrapper {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.8rem;
+    flex-shrink: 0;
+    transition: background 0.5s ease, box-shadow 0.5s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(135deg, #ced4da 0%, #868e96 100%);
+    color: white;
+}
+
+.expression-icon-wrapper.calm {
+    background: linear-gradient(135deg, #51cf66 0%, #2f9e44 100%);
+    box-shadow: 0 8px 20px rgba(81, 207, 102, 0.4);
+}
+
+.expression-icon-wrapper.sleeping {
+    background: linear-gradient(135deg, #74c0fc 0%, #339af0 100%);
+    box-shadow: 0 8px 20px rgba(116, 192, 252, 0.4);
+}
+
+.expression-icon-wrapper.crying {
+    background: linear-gradient(135deg, #ff6b6b 0%, #f03e3e 100%);
+    box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+}
+
+.expression-icon-wrapper.pain {
+    background: linear-gradient(135deg, #ffa94d 0%, #e67700 100%);
+    box-shadow: 0 8px 20px rgba(255, 169, 77, 0.4);
+}
+
+.expression-icon-wrapper.neutral {
+    background: linear-gradient(135deg, #ced4da 0%, #868e96 100%);
+    box-shadow: 0 8px 20px rgba(134, 142, 150, 0.3);
+}
+
+.expression-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.expression-label {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #2c3e50;
+    transition: color 0.3s ease;
+}
+
+.expression-description {
+    font-size: 0.95rem;
+    color: #7f8c8d;
+    margin: 0;
+}
+
+.expression-status-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: #f1f3f5;
+    color: #495057;
+    width: fit-content;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.expression-status-badge.calm {
+    background: #d3f9d8;
+    color: #2f9e44;
+}
+
+.expression-status-badge.sleeping {
+    background: #d0ebff;
+    color: #1971c2;
+}
+
+.expression-status-badge.crying {
+    background: #ffe3e3;
+    color: #c92a2a;
+}
+
+.expression-status-badge.pain {
+    background: #fff3bf;
+    color: #e67700;
+}
+
+.expression-status-badge.neutral {
+    background: #f1f3f5;
+    color: #495057;
+}
+
+@media (max-width: 600px) {
+    .expression-display {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
 .video-section {
     display: flex;
     flex-direction: column;

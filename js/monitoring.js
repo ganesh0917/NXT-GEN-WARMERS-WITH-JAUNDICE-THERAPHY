@@ -89,6 +89,10 @@ export async function fetchRealTimeSensorData() {
             const oxygenValue = document.getElementById('oxygenValue');
             if (oxygenValue) oxygenValue.textContent = oxygen.toString();
             
+            // Update facial expression
+            const expression = data.facialExpression || 'neutral';
+            updateFacialExpression(expression);
+            
             // Check for critical values
             checkCriticalValues(temperature, humidity, oxygen);
             
@@ -98,6 +102,7 @@ export async function fetchRealTimeSensorData() {
             document.getElementById('humidityValue').textContent = '65';
             document.getElementById('temperatureValue').textContent = '36.8';
             document.getElementById('oxygenValue').textContent = '98';
+            updateFacialExpression('neutral');
         }
     } catch (error) {
         console.error('Error fetching sensor data:', error);
@@ -109,6 +114,7 @@ export async function fetchRealTimeSensorData() {
         document.getElementById('humidityValue').textContent = `${humidity}%`;
         document.getElementById('temperatureValue').textContent = `${temperature}°C`;
         document.getElementById('oxygenValue').textContent = `${oxygen}%`;
+        updateFacialExpression('neutral');
     }
 }
 
@@ -138,6 +144,10 @@ export function setupSensorDataListener(patientId) {
                     const oxygen = data.oxygen || 98;
                     const oxygenValue = document.getElementById('oxygenValue');
                     if (oxygenValue) oxygenValue.textContent = oxygen.toString();
+                    
+                    // Update facial expression
+                    const expression = data.facialExpression || 'neutral';
+                    updateFacialExpression(expression);
                     
                     // Check for critical values
                     checkCriticalValues(temperature, humidity, oxygen);
@@ -169,6 +179,78 @@ export function updateSensorDisplay(elementId, value, unit, minNormal, maxNormal
                 element.style.color = '#51cf66';
             }
         }
+    }
+}
+
+// Update facial expression display
+export function updateFacialExpression(expression) {
+    const expressionMap = {
+        calm: {
+            icon: 'fa-face-smile',
+            label: 'Calm',
+            description: 'Baby appears comfortable and content. No signs of distress.',
+            status: 'All Good',
+            state: 'calm'
+        },
+        sleeping: {
+            icon: 'fa-moon',
+            label: 'Sleeping',
+            description: 'Baby is asleep. Monitor for any signs of restlessness.',
+            status: 'Resting',
+            state: 'sleeping'
+        },
+        crying: {
+            icon: 'fa-face-sad-tear',
+            label: 'Crying',
+            description: 'Baby is crying. Check for hunger, discomfort, or pain.',
+            status: '⚠️ Needs Attention',
+            state: 'crying'
+        },
+        pain: {
+            icon: 'fa-face-grimace',
+            label: 'In Pain',
+            description: 'Baby shows signs of pain. Notify medical staff immediately.',
+            status: '🚨 Alert Medical Staff',
+            state: 'pain'
+        },
+        neutral: {
+            icon: 'fa-face-meh',
+            label: 'Neutral',
+            description: 'Monitoring baby\'s facial expression for signs of discomfort or distress.',
+            status: 'No Action Required',
+            state: 'neutral'
+        }
+    };
+
+    // Normalize aliases to canonical keys
+    const aliasMap = { comfortable: 'calm', distressed: 'crying' };
+    const key = aliasMap[(expression || 'neutral').toLowerCase()] || (expression || 'neutral').toLowerCase();
+    const config = expressionMap[key] || expressionMap.neutral;
+
+    const iconEl = document.getElementById('expressionIcon');
+    const wrapperEl = document.getElementById('expressionIconWrapper');
+    const labelEl = document.getElementById('expressionLabel');
+    const descEl = document.getElementById('expressionDescription');
+    const badgeEl = document.getElementById('expressionBadge');
+    const statusEl = document.getElementById('expressionStatusText');
+
+    if (iconEl) {
+        iconEl.className = `fas ${config.icon}`;
+    }
+    if (wrapperEl) {
+        wrapperEl.className = `expression-icon-wrapper ${config.state}`;
+    }
+    if (labelEl) {
+        labelEl.textContent = config.label;
+    }
+    if (descEl) {
+        descEl.textContent = config.description;
+    }
+    if (badgeEl) {
+        badgeEl.className = `expression-status-badge ${config.state}`;
+    }
+    if (statusEl) {
+        statusEl.textContent = config.status;
     }
 }
 
